@@ -271,6 +271,17 @@ a{color:inherit}
 .rgtf .opt{flex-direction:column;font-size:19px;padding:14px 10px;text-align:center}.rgtf .opt small{font-size:14px}
 @media (max-width:760px){.bg-wrap{grid-template-columns:1fr}.bg-side{position:static}}
 .whobox{position:fixed;inset:0;z-index:80;background:rgba(30,27,75,.55);display:grid;place-items:center;padding:16px}
+.wt-path{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.wt-a{font-size:22px;color:var(--muted)}
+.wt-n{flex:1;min-width:110px;display:flex;flex-direction:column;align-items:center;text-align:center;border:3px solid var(--line);border-radius:16px;padding:8px;background:#fff}
+.wt-n svg{width:44px;height:44px}.wt-n small{font-weight:900;color:var(--muted);letter-spacing:.06em}.wt-n.on{border-color:var(--grn);background:#f0fdf4;animation:pop .45s}
+.fl-list{display:grid;gap:6px;margin-top:8px}.fl-c{display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:7px 10px;background:#fff;font-weight:800;cursor:pointer}.fl-c input{width:20px;height:20px}
+.fl-sites{display:grid;gap:6px;margin-top:8px}.fl-s{display:grid;grid-template-columns:1fr auto;border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:#fff}.fl-s small{grid-column:1;color:var(--muted);font-weight:700}.fl-r{grid-row:1/3;grid-column:2;align-self:center;font-weight:900}
+.fl-s.bl{border-color:var(--red);background:#fef2f2}.fl-s.ok{border-color:var(--grn);background:#f0fdf4}
+.ps-bar{position:relative;height:30px;border-radius:12px;background:#ede9fe;margin-top:12px;overflow:hidden}.ps-bar i{display:block;height:100%;width:0}.ps-bar span{position:absolute;inset:0;display:grid;place-items:center;font-weight:900}
+.ps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;margin-top:10px}.ps-ph{aspect-ratio:1;max-width:100%;display:grid;place-items:center;font-size:30px;background:#fef3c7;border:3px solid transparent;border-radius:10px;cursor:pointer}
+.ps-ph.blur{filter:blur(3px)}.ps-ph.pk{border-color:var(--grn);background:#bbf7d0}.ps-more{display:grid;place-items:center;font-weight:900;color:var(--muted);font-size:13px}
+.ps-call{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.tile{min-width:0}.tile *{overflow-wrap:anywhere}
+.ps-call span{background:#1e1b4b;color:#fff;border-radius:12px;padding:10px 14px;font-weight:900}
 </style>
 </head>
 <body>
@@ -376,7 +387,7 @@ ART.dvdr=ART.dvd;ART.usbdrive=ART.usb;
 const UNITS=[
  {id:1,name:'Unit 1: Computers and software',sub:'Files, devices, storage, the OS, updates and licences',topics:['fm','dev','feat','conv','sto','os','upd','lic']},
  {id:2,name:'Unit 2: Hardware for Qahwa House',sub:'Our café client: input, output, storage, inside the box, accessibility and the specification',topics:['client','input','auto','output','sdev','smed','cpu','access','spec','rec']},
- {id:3,name:'Unit 3: Connectivity',sub:'How Qahwa House connects: communication, networks and wireless',topics:['comms','wire']}
+ {id:3,name:'Unit 3: Connectivity',sub:'How Qahwa House connects: networks, wireless, getting online and communication software',topics:['comms','wire','online','commsw']}
 ];
 const T={};
 function topic(id,o){T[id]=Object.assign({id},o);}
@@ -834,6 +845,73 @@ topic('wire',{t:'Wireless technologies',art:'wifi',c:'#059669',tag:'Wi-Fi, Bluet
 
 Object.assign(DEVNAME,{hdd:'HDD',ssd:'SSD',dvd:'Optical disc',ext:'External drive',sdcard:'Memory card',tape:'Magnetic tape',usbdrive:'USB flash drive',dvdr:'DVD-R',screader:'Screen reader',captions:'Live captions',magnifier:'Screen magnifier',braille:'Braille display',wifi:'Wi-Fi',bluetooth:'Bluetooth',gps:'GPS',ir:'Infra-red',nfc:'NFC',tower:'4G'});
 
+/* ===== L21 + L22 ICONS ===== */
+Object.assign(ART,{
+ browser:sv(`<rect x="4" y="10" width="56" height="44" rx="6" fill="#fff" stroke="${O}" stroke-width="2.5"/><path d="M4 22h56" stroke="${O}" stroke-width="2.5"/><circle cx="11" cy="16" r="2.2" fill="#ef4444"/><circle cx="18" cy="16" r="2.2" fill="#f59e0b"/><circle cx="25" cy="16" r="2.2" fill="#22c55e"/><rect x="10" y="28" width="44" height="6" rx="3" fill="#dbeafe"/><path d="M10 42h30M10 48h22" stroke="#94a3b8" stroke-width="3"/>`),
+ search:sv(`<circle cx="27" cy="27" r="16" fill="#e0f2fe" stroke="${O}" stroke-width="3.5"/><path d="M39 39l17 17" stroke="${O}" stroke-width="7" stroke-linecap="round"/><path d="M19 27a8 8 0 0 1 8-8" fill="none" stroke="#fff" stroke-width="3"/>`),
+ filter:sv(`<path d="M32 4l22 8v16c0 14-10 24-22 30C20 52 10 42 10 28V12z" fill="#22c55e" stroke="${O}" stroke-width="2.5"/><circle cx="32" cy="30" r="11" fill="#fff" stroke="${O}" stroke-width="2.5"/><path d="M24 38l16-16" stroke="#ef4444" stroke-width="4"/>`),
+ chat:sv(`<path d="M8 12h40a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H24l-10 9v-9H8a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" fill="#22c55e" stroke="${O}" stroke-width="2.5"/><circle cx="18" cy="28" r="3" fill="#fff"/><circle cx="28" cy="28" r="3" fill="#fff"/><circle cx="38" cy="28" r="3" fill="#fff"/>`),
+ video:sv(`<rect x="4" y="16" width="40" height="32" rx="6" fill="#6366f1" stroke="${O}" stroke-width="2.5"/><path d="M44 28l16-9v26l-16-9z" fill="#a5b4fc" stroke="${O}" stroke-width="2.5"/><circle cx="24" cy="29" r="6" fill="#fff"/><path d="M14 44c2-6 18-6 20 0" fill="#fff"/>`),
+ remote:sv(`<rect x="2" y="14" width="26" height="20" rx="3" fill="#bae6fd" stroke="${O}" stroke-width="2.5"/><rect x="36" y="14" width="26" height="20" rx="3" fill="#bae6fd" stroke="${O}" stroke-width="2.5"/><path d="M8 40h14M42 40h14" stroke="${O}" stroke-width="3"/><path d="M20 50c6 6 18 6 24 0" fill="none" stroke="#7c3aed" stroke-width="3"/><path d="M40 46l4 4-5 3" fill="none" stroke="#7c3aed" stroke-width="3"/><path d="M42 21l6 6M48 21l-6 6" stroke="${O}" stroke-width="2"/>`),
+ isp:sv(`<rect x="8" y="34" width="48" height="16" rx="4" fill="#334155" stroke="${O}" stroke-width="2.5"/><circle cx="18" cy="42" r="2.5" fill="#22c55e"/><circle cx="26" cy="42" r="2.5" fill="#22c55e"/><path d="M16 34V20M48 34V20" stroke="${O}" stroke-width="3"/><path d="M24 22a12 12 0 0 1 16 0M20 16a18 18 0 0 1 24 0" fill="none" stroke="#0ea5e9" stroke-width="3"/>`),
+ fileshare:sv(`<path d="M18 46a12 12 0 0 1-2-24 16 16 0 0 1 31-2 11 11 0 0 1 1 26z" fill="#38bdf8" stroke="${O}" stroke-width="2.5"/><path d="M32 52V30M24 37l8-8 8 8" fill="none" stroke="#fff" stroke-width="4"/>`)
+});
+ART.email=ART.letter;
+
+/* ===== L21 + L22 TOPICS ===== */
+topic('online',{t:'Getting online',art:'browser',c:'#2563eb',tag:'ISP, web browser, search engine and filter',
+ cards:[
+  {a:'isp',t:'ISP',d:'An <b>internet service provider</b> is the company you pay to <b>connect you to the internet</b>.',use:'Examples: Ooredoo or Vodafone in Qatar',p:'Gives the connection and usually the router',m:'Costs money every month'},
+  {a:'browser',t:'Web browser',d:'<b>Software</b> that finds and <b>shows web pages</b>. You type the web address (URL).',use:'Examples: Chrome, Edge, Safari, Firefox',p:'Tabs, bookmarks and history',m:'Some sites look different in different browsers'},
+  {a:'search',t:'Search engine',d:'A <b>website</b> that <b>finds web pages</b> matching the words (keywords) you type.',use:'Examples: Google, Bing',p:'Finds pages in seconds',m:'The top results are often adverts (sponsored)'},
+  {a:'filter',t:'Filter software',d:'Software that <b>blocks websites or content that is unsuitable</b>.',use:'Examples: the school\'s filter; parental controls at home',p:'Protects children; stops time-wasting',m:'Blocks useful sites by mistake; misses some'},
+  {a:'browser',t:'Same company, same job?',d:'Google makes <b>Chrome</b> (a web browser) and <b>Google Search</b> (a search engine). Microsoft makes <b>Edge</b> (a browser) and <b>Bing</b> (a search engine).',use:'Chrome and Edge do the same job. Google Search and Bing do the same job. Chrome and Google Search do different jobs.'},
+  {a:'network',t:'Who does what?',d:'<b>Connect</b>: the ISP gets you online. <b>Open</b>: the web browser shows the page. <b>Find</b>: the search engine finds the pages. <b>Check</b>: the filter blocks anything unsuitable.',dia:['CONNECT (ISP)','OPEN (browser)','FIND (search engine)','CHECK (filter)']}
+ ],
+ words:[['ISP','Internet service provider: the company that connects you'],['Web browser','Software that finds and shows web pages'],['Web address','The address of a web page (a URL)'],['Bookmark','A saved website you can go back to'],['Tab','One web page open in the browser, beside others'],['Search engine','A website that finds pages from your keywords'],['Keywords','The words you type into a search engine'],['Sponsored','A search result that is an advert'],['Filter software','Software that blocks unsuitable websites'],['Parental controls','Filter settings parents turn on at home']],
+ quiz:[
+  {type:'mcq',q:'The home internet stops, so Dad phones the company he pays every month. Who is he phoning?',a:'The ISP',w:['The web browser','The search engine','The filter software'],why:'The ISP provides the connection.'},
+  {type:'mcq',q:'Which one is a search engine?',a:'Bing',w:['Microsoft Edge','Google Chrome','Safari'],why:'Edge, Chrome and Safari are web browsers.'},
+  {type:'tf',q:'Google Chrome and Google Search do the same job.',a:false,why:'Chrome shows web pages (browser). Google Search finds pages (search engine).'},
+  {type:'match',q:'Match each job to what does it.',pairs:[['Connect','ISP'],['Open','Web browser'],['Find','Search engine'],['Check','Filter software']]},
+  {type:'gap',q:'A search result labelled "Sponsored" is an ___.',a:'advert',bank:['advert','ISP','bookmark','filter'],why:'Companies pay to appear at the top.'},
+  {type:'mcq',q:'A history website is blocked at school by mistake. What blocked it?',a:'Filter software',w:['The ISP','The search engine','The web browser'],why:'Filters sometimes block useful sites by mistake.'},
+  {type:'tf',q:'Saving a website as a bookmark is a feature of the web browser.',a:true,why:'Tabs, bookmarks and history are browser features.'},
+  {type:'mcq',q:'Should The Pearl\'s filter block Instagram?',a:'No: Omar wants customers to post photos and tag the café',w:['Yes: all social media is unsuitable','Yes: it costs QAR 40 a month','No: filters cannot block websites'],why:'Block adult content, gambling and violence; leave social media open.'}
+ ],
+ play:[{kind:'webtrip'},
+  {kind:'sorter',title:'Who does what?',lead:'Web browser, ISP, search engine or filter software? Drag each situation.',bins:['Web browser','ISP','Search engine','Filter software'],items:[['Back arrow to the last page',0],['Three websites open in tabs',0],['Fibre broadband installed in an office',1],['The café owner phones the company she pays',1],['A page of links for "cheap flights"',2],['Results labelled "Sponsored"',2],['A son cannot open adult sites',3],['A history site blocked by mistake',3]]},
+  {kind:'filterlab'}]
+});
+
+topic('commsw',{t:'Communication software',art:'chat',c:'#9333ea',tag:'Email, messaging, video calls, file sharing, remote access',
+ cards:[
+  {a:'chat',t:'What is it for?',d:'Communication software is used for <b>exchanging files and messages</b> between computers or people, and for <b>remote access</b>.',dia:['TEXT','IMAGES','AUDIO','VIDEO'],use:'The four formats it can send.'},
+  {a:'letter',t:'Email',d:'<b>Formal messages</b> sent to an email address, with <b>files attached</b>. It keeps a record.',use:'Example: Outlook',p:'Formal; keeps a record; attachments',m:'Attachment size limit (e.g. 20 MB)'},
+  {a:'chat',t:'Instant messaging',d:'<b>Quick messages in real time</b>: text, photos and voice notes.',use:'Examples: WhatsApp, Teams chat',p:'Fast and informal',m:'Photos are often made smaller, so they can look blurry'},
+  {a:'video',t:'Video calls',d:'<b>See and talk</b> to people anywhere, over the internet, in real time.',use:'Examples: Teams, Zoom',p:'Face to face without travelling',m:'Needs a good connection; must be arranged'},
+  {a:'fileshare',t:'File sharing',d:'Letting others open your files, often from <b>cloud storage</b>. Good for <b>big files</b>.',use:'Example: OneDrive',p:'No size problems; everyone sees the same folder',m:'Needs the internet; set who can see it'},
+  {a:'remote',t:'Remote access',d:'<b>Using a computer or system from somewhere else</b>.',use:'An IT technician fixes your laptop from his office; a teacher at home opens the school system.',m:'Must be kept secure, or someone else could get in'}
+ ],
+ words:[['Communication software','Sends messages and files, or gives remote access'],['Email','Messages sent to an email address, with files'],['Attachment','A file sent with an email'],['Instant messaging','Quick messages in real time: text, photos, voice notes'],['Video call','Seeing and talking to someone over the internet'],['File sharing','Letting others open your files, often from the cloud'],['Cloud storage','Files kept on the internet, not just on your device'],['Remote access','Using a computer or system from somewhere else'],['Real time','Happening now, with no wait'],['Format','The type of content: text, images, audio or video']],
+ quiz:[
+  {type:'mcq',q:'Faisal sends a supplier a formal order with a PDF and keeps a record. Which software?',a:'Email',w:['Instant messaging','Video call','Remote access'],why:'Formal, with an attachment, and it keeps a record.'},
+  {type:'mcq',q:'An IT technician fixes Mariam\'s laptop settings from his office across Doha. This is…',a:'Remote access',w:['File sharing','Instant messaging','Email'],why:'Using a computer from somewhere else.'},
+  {type:'match',q:'Match each job to the best software.',pairs:[['30 trip photos in a cloud folder','File sharing'],['A quick voice note to a friend','Instant messaging'],['Doctor and patient on screen','Video call'],['A job application with a CV','Email']]},
+  {type:'tf',q:'Omar can email all 40 photos (320 MB) in one email.',a:false,why:'Email allows about 20 MB, so 320 MB is far too big.'},
+  {type:'gap',q:'A file sent with an email is called an ___.',a:'attachment',bank:['attachment','avatar','ISP','upload'],why:'Attachment = a file sent with an email.'},
+  {type:'mcq',q:'Why is WhatsApp a poor choice for photos on The Pearl\'s big menu screens?',a:'It makes the photos smaller, so they look blurry',w:['It cannot send photos','It only sends to email addresses','It needs remote access'],why:'Instant messaging shrinks photos.'},
+  {type:'tf',q:'Remote access must be kept secure.',a:true,why:'Otherwise someone else could get into the computer.'},
+  {type:'mcq',q:'Which four formats can communication software send?',a:'Text, images, audio and video',w:['Text, tabs, ISPs and filters','Only text and images','Email, Bing, Edge and Wi-Fi'],why:'Text, images, audio and video.'}
+ ],
+ play:[
+  {kind:'matcher',title:'Which software?',lead:'Drag the best communication software onto each job.',targets:[['🧾','Faisal sends a supplier a formal order with a PDF attached and keeps a record.','email','Email','Formal, with an attachment.'],['🛠️','An IT technician fixes Mariam\'s laptop from his office across Doha.','remote','Remote access','Using a computer from somewhere else.'],['🎥','Noora wants to see and talk to Omar about the new menu.','video','Video call','See and talk from anywhere.'],['🎙️','A quick voice note to a friend.','chat','Instant messaging','Quick and in real time.'],['☁️','30 trip photos for the whole class.','fileshare','File sharing','Big files from the cloud.']]},
+  {kind:'photoshare'},
+  {kind:'sorter',title:'Which format?',lead:'Communication software sends four formats. Drag each one.',bins:['Text','Images','Audio','Video'],items:[['A typed WhatsApp message',0],['An email about a meeting time',0],['40 photos of drinks',1],['A scanned menu (JPG)',1],['A voice note',2],['A podcast clip',2],['A Teams call with cameras on',3],['A recording of a cooking demo',3]]}]
+});
+
+Object.assign(DEVNAME,{email:'Email',chat:'Instant messaging',video:'Video call',fileshare:'File sharing',remote:'Remote access'});
+
 const ORDER=UNITS.flatMap(u=>u.topics);
 const unitOf=id=>UNITS.find(u=>u.topics.includes(id)).id;
 
@@ -1214,6 +1292,57 @@ ACT.range=(host,s,done)=>{const TEC=[['nfc','NFC',0.04,'a few cm'],['ir','Infra-
  $('#rg',host).oninput=draw;
  $$('.tf .opt',host).forEach(b=>b.onclick=()=>{if(ans)return;if(b.dataset.v==='wf'){ans=true;b.classList.add('right');beep('good');$('#rq',host).innerHTML='✅ The Wi-Fi reader reaches 25 m. Charge it every night. The customer taps to pay with <b>NFC</b>.';chk();}else{b.classList.add('wrong');beep('bad');$('#rg',host).value=3;draw();$('#rq',host).textContent='❌ Look at the slider at 25 m: Bluetooth only reaches about 10 m, so the reader would lose its connection.';setTimeout(()=>b.classList.remove('wrong'),900);}});
  draw();};
+
+/* ===== L21 + L22 ACTIVITIES ===== */
+ACT.webtrip=(host,s,done)=>{const R={isp:['isp','ISP'],browser:['browser','Web browser'],search:['search','Search engine'],filter:['filter','Filter software']};
+ const S=[['💻','Aisha\'s new laptop needs to get onto the internet at home.','isp','The ISP connects her home to the internet.'],
+  ['🖱️','She opens a program and types www.google.com into the address bar.','browser','The web browser shows web pages.'],
+  ['⌨️','She types "karak recipe" and gets a page of links.','search','The search engine finds pages from her keywords.'],
+  ['⛔','One link goes to a gambling website, but it will not open.','filter','Filter software blocks unsuitable websites.'],
+  ['🤔','Aisha says, "Chrome found me the answer." Which one really found it?','search','Chrome only SHOWS the page. Google Search FOUND it.']];
+ let k=0;
+ host.innerHTML=`<div class="subh">🌐 A trip to a web page</div><p class="lead">Follow Aisha online. At each step, choose who does the job.</p>
+ <div class="wt-path">${['isp','browser','search','filter'].map(x=>`<div class="wt-n" data-r="${x}">${art(R[x][0])}<b>${R[x][1]}</b><small>${{isp:'CONNECT',browser:'OPEN',search:'FIND',filter:'CHECK'}[x]}</small></div>`).join('<span class="wt-a">➜</span>')}</div>
+ <div class="sim" style="margin-top:12px"><div class="nz-case" id="wc"></div><div class="seg" id="wb">${Object.keys(R).map(x=>`<button data-r="${x}">${R[x][1]}</button>`).join('')}</div><div class="hintline" id="wm"></div></div>`;
+ const show=()=>{if(k>=S.length){$('#wc',host).innerHTML='🎉 <b>Connect, open, find, check. You know who does what!</b>';confetti(70);done();return;}$('#wc',host).innerHTML=`<span class="e">${S[k][0]}</span><div><small>Step ${k+1} of ${S.length}</small><b>${esc(S[k][1])}</b></div>`;};
+ $$('#wb button',host).forEach(b=>b.onclick=()=>{if(k>=S.length)return;const r=b.dataset.r;if(r===S[k][2]){const n=$(`.wt-n[data-r="${r}"]`,host);n.classList.remove('on');void n.offsetWidth;n.classList.add('on');beep('good');$('#wm',host).textContent='✅ '+S[k][3];k++;setTimeout(show,900);}else{beep('bad');$('#wm',host).textContent=`❌ Not the ${R[r][1].toLowerCase()}. Is it connecting, opening, finding or checking?`;}});
+ show();};
+
+ACT.filterlab=(host,s,done)=>{const C=[['adult','🔞','Adult content',1],['gamble','🎰','Gambling',1],['violence','🩸','Violence',1],['social','📸','Social media',0],['news','📰','News',0],['games','🎮','Online games',0],['shop','🛍️','Shopping',0]];
+ const SITES=[['instagram.com','social','Omar wants customers to tag the café here'],['bbc.com/news','news','A customer reads the news'],['casino-win.example','gamble','An online betting site'],['adult-site.example','adult','Not suitable for children'],['gore-videos.example','violence','Violent videos'],['minecraft.net','games','A child plays a game'],['amazon.com','shop','A customer orders a gift']];
+ const st={};C.forEach(c=>st[c[0]]=false);
+ host.innerHTML=`<div class="subh">🛡️ The Pearl's Wi-Fi filter</div><p class="lead">Families with children use The Pearl's free Wi-Fi. The ISP's filter costs <b>QAR 40 a month</b>. Choose what to block, then test it.</p>
+ <div class="simgrid"><div class="sim"><b>Block these categories</b><div class="fl-list">${C.map(c=>`<label class="fl-c"><input type="checkbox" data-k="${c[0]}"> <span>${c[1]} ${c[2]}</span></label>`).join('')}</div><div class="row" style="margin-top:10px"><button class="btn g" id="ft">▶ Test the Wi-Fi</button></div></div>
+ <div class="sim"><b>Customers try these websites</b><div id="fs" class="fl-sites">${SITES.map(x=>`<div class="fl-s" data-c="${x[1]}"><b>${x[0]}</b><small>${esc(x[2])}</small><span class="fl-r">?</span></div>`).join('')}</div><div class="hintline" id="fm"></div></div></div>`;
+ $$('.fl-c input',host).forEach(i=>i.onchange=()=>{st[i.dataset.k]=i.checked;beep('tick');});
+ $('#ft',host).onclick=()=>{$$('.fl-s',host).forEach((d,i)=>{setTimeout(()=>{const bl=st[d.dataset.c];d.classList.toggle('bl',bl);d.classList.toggle('ok',!bl);$('.fl-r',d).textContent=bl?'⛔ Blocked':'✅ Opens';beep('tick');},i*160);});
+  setTimeout(()=>{const miss=C.filter(c=>c[3]&&!st[c[0]]).map(c=>c[2]);const m=$('#fm',host);
+   if(miss.length){m.innerHTML=`❌ Children could still open: <b>${miss.join(', ')}</b>. Noora does not want that in her café.`;beep('bad');return;}
+   if(st.social){m.innerHTML='❌ Instagram is blocked, so customers cannot post their drinks and tag the café. Omar\'s idea fails.';beep('bad');return;}
+   const extra=['news','games','shop'].filter(x=>st[x]);
+   m.innerHTML=extra.length?`✅ Safe for families and Instagram works. But you also blocked ${extra.map(x=>C.find(c=>c[0]===x)[2].toLowerCase()).join(', ')}: a filter can block useful sites, so only block what you need.`:'✅ Safe for families, and customers can still post on Instagram. Downside: QAR 40 a month, and a filter can block a useful site by mistake.';
+   beep('good');if(!done.d){done.d=1;confetti(80);done();}},SITES.length*160+200);};};
+
+ACT.photoshare=(host,s,done)=>{let shared=false,agreed=false;const pick=new Set();const DR=['☕','🧋','🍵','🥤','🧃','🍹','🥛','🍫','🍓','🍋','🥭','🍯','🌿','🍪','🍰','🧁'];
+ host.innerHTML=`<div class="subh">📸 Omar's 40 photos</div><p class="lead">Omar has <b>40 photos</b> of drinks, about 8 MB each: <b>320 MB</b> in total. Noora and Faisal must choose 10 for the menu screens with Omar, who works from home.</p>
+ <div class="sim"><b>Step 1: how should Omar share the photos?</b><div class="seg" id="s1" style="margin-top:8px"><button data-v="email">${art('letter')}Email</button><button data-v="wa">${art('chat')}WhatsApp</button><button data-v="od">${art('fileshare')}OneDrive shared folder</button></div>
+ <div class="ps-bar"><i id="pb"></i><span id="pt"></span></div><div class="ps-grid" id="pg"></div><div class="hintline" id="pm"></div></div>
+ <div class="sim" style="margin-top:12px" id="st2"><b>Step 2: how should all three agree the 10?</b><div class="seg" id="s2" style="margin-top:8px"><button data-v="em">${art('letter')}Lots of emails</button><button data-v="vc">${art('video')}Teams video call</button><button data-v="ra">${art('remote')}Remote access</button></div><div class="hintline" id="pm2"></div><div id="vc"></div></div>`;
+ const grid=(blur,clickable)=>{$('#pg',host).innerHTML=DR.map((d,i)=>`<div class="ps-ph ${blur?'blur':''} ${pick.has(i)?'pk':''}" data-i="${i}">${d}</div>`).join('')+'<div class="ps-more">+24 more</div>';};
+ const tm=[];onClean(()=>tm.forEach(clearTimeout));
+ const fill=(to,col,txt,cb)=>{const b=$('#pb',host);b.style.transition='none';b.style.width='0';void b.offsetWidth;b.style.transition='width 1.2s';b.style.background=col;b.style.width=to+'%';$('#pt',host).textContent=txt;tm.push(setTimeout(cb,1250));};
+ $$('#s1 button',host).forEach(b=>b.onclick=()=>{$$('#s1 button',host).forEach(x=>x.classList.toggle('on',x===b));const v=b.dataset.v;$('#pg',host).innerHTML='';$('#pm',host).textContent='Sending…';
+  if(v==='email')fill(100,'var(--red)','320 MB of 20 MB allowed',()=>{$('#pm',host).innerHTML='❌ <b>Too big.</b> Email allows about 20 MB per email: 320 MB would need at least 16 emails.';beep('bad');});
+  if(v==='wa')fill(100,'#f59e0b','Sent, but squashed to save data',()=>{grid(true);$('#pm',host).innerHTML='❌ <b>Blurry.</b> WhatsApp makes photos smaller. No good for big menu screens.';beep('bad');});
+  if(v==='od')fill(100,'var(--grn)','320 MB uploaded to one shared folder',()=>{shared=true;grid(false);$('#pm',host).innerHTML='✅ <b>Shared.</b> One link, full quality, no size problem.';beep('good');});});
+ $$('#s2 button',host).forEach(b=>b.onclick=()=>{$$('#s2 button',host).forEach(x=>x.classList.toggle('on',x===b));const v=b.dataset.v,m=$('#pm2',host);
+  if(!shared){m.textContent='Do step 1 first: the photos must be shared properly.';beep('bad');return;}
+  if(v==='em'){m.innerHTML='❌ Slow: emails go back and forth for days and people lose track of which 10.';beep('bad');$('#vc',host).innerHTML='';return;}
+  if(v==='ra'){m.innerHTML='❌ Remote access is for using a computer from elsewhere, not for talking together.';beep('bad');$('#vc',host).innerHTML='';return;}
+  m.innerHTML='✅ All three see and talk to each other and look at the folder together. Omar does not have to drive in from Al Wakrah. <b>Now click 10 photos to choose them.</b>';beep('good');
+  $('#vc',host).innerHTML='<div class="ps-call"><span>👩 Noora</span><span>👨 Faisal</span><span>🧑 Omar</span></div><div class="hintline" id="pc">0 of 10 chosen</div>';
+  $$('#pg .ps-ph',host).forEach(p=>p.onclick=()=>{const i=+p.dataset.i;if(pick.has(i))pick.delete(i);else if(pick.size<10)pick.add(i);p.classList.toggle('pk',pick.has(i));beep('tick');$('#pc',host).textContent=`${pick.size} of 10 chosen`;
+   if(pick.size===10&&!agreed){agreed=true;$('#pc',host).innerHTML='🎉 <b>10 chosen!</b> Downside of a call: it must be booked when the café is quiet.';confetti(80);done();}});});};
 
 /* ================= MISSION ================= */
 function renderMission(app){const BUD=15000;let step=0;const ch={till:null,tillWhy:null,kitchen:null,kitchenWhy:null,auto:[],menu:null,file:''};
